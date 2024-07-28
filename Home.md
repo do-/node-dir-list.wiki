@@ -18,14 +18,14 @@ const myDir = new DirList ({
   filter: (str, arr) => 
     /src/.test (str)            // contains 'src'
     && arr.at (-2) === 'Model', // **/Model/*
-  live: false,
+// live: true,                  // avoid caching, scan every time
 })
 
-for (const path of myDir.paths) console.log ({path})
+for (const dir of myDir.paths) console.log ({dir})
 
-for (const path of myDir.files ()) console.log ({path})
-for (const path of myDir.files ('index.js')) console.log ({path})
-for (const path of myDir.files (_ => /js$/.test (_))) console.log ({path})
+for (const file of myDir.files ()) console.log ({file})
+for (const file of myDir.files ('index.js')) console.log ({file})
+for (const file of myDir.files (_ => /js$/.test (_))) console.log ({file})
 ```
 
 # See also
