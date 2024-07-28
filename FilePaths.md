@@ -10,7 +10,9 @@ for (const path of FilePaths ({
 ```
 # Options
 ## `dir`
-An [iterable](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterable_protocol) of directories' full paths to scan (linearly, without subdirectories). Normally, a [DirList](https://github.com/do-/node-dir-list/wiki/DirList) instance is presumed here, but a raw [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array) and any other iterable object may be used.
+An [iterable](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterable_protocol) of directories' full paths to scan (linearly, without subdirectories). 
+
+Normally, a [DirList](https://github.com/do-/node-dir-list/wiki/DirList) instance is presumed here (to process hierarchy), but a raw [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array) and any other iterable object may be used.
 
 ## `filter`
 
