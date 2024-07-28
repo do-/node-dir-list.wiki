@@ -1,0 +1,1 @@
+`dir-list` is a node.js library implementing [iterators](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols) over file system with a given set or root paths and some functions as filtering conditions.
