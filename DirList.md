@@ -52,9 +52,4 @@ The value of this property is an [iterable](https://developer.mozilla.org/en-US/
 
 # Methods
 ## `files (filter)`
-This method returns an [iterable](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterable_protocol) over the list of all files in `.paths` satisfying the `filter` condition:
-| `typeof filter` | Result
-| ------------- | ------------- 
-| `undefined` | All files
-| `string` | Files which local name (with extension) equals to `filter`
-| `function` | Files for which `filter (localName, directoryPath, fullPath)` returns a [truthy](https://developer.mozilla.org/en-US/docs/Glossary/Truthy) value
+This method returns an [iterable](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterable_protocol) over the list of all files in `.paths` satisfying the `filter` condition. See [FilePaths](https://github.com/do-/node-dir-list/wiki/FilePaths) for details about `filter`.
