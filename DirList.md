@@ -1,7 +1,7 @@
 `DirList` is an [iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterator_protocol) over  subdirectories belonging to a given list of roots and satisfying a given condition.
 
 ```js
-const {DirList} = require ('dir-list')
+const {DirList} = require ('fs-iterators')
 
 const myDir = new DirList ({
   root: ['/opt/myProject'], 
