@@ -8,9 +8,9 @@ for (const path of FilePaths ({
   filter: (fileName, directoryPath, filePath) => /^vw_/.test (fileName)
 })) console.log ({path})
 ```
-
+# Options
 ## `dir`
-An [iterable](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterable_protocol) of directories to scan.
+An [iterable](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterable_protocol) of directories' full paths to scan. Normally, a [DirList](https://github.com/do-/node-dir-list/wiki/DirList) instance is presumed, but a raw [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array) and any other iterable may be used.
 
 ## `filter`
 
