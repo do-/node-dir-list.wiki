@@ -1,7 +1,7 @@
 `FilePaths` is a [Generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator) function listing paths of files in a given list of directories and satisfying a given condition.
 
 ```js
-const {FilePaths} = require ('dir-list')
+const {FilePaths} = require ('fs-iterators')
 
 for (const path of FilePaths ({
   dir: ['/home/my_project/views']
