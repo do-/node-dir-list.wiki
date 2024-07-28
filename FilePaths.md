@@ -9,15 +9,18 @@ for (const path of FilePaths ({
 })) console.log ({path})
 ```
 
-# Options
-| Name | Default value| Description
-| ------------- | ------------- |-- |
-| `dir` | `undefined` | Directories to scan. Must be set as a String (for a single path) or an Iterator (e. g. a [DirPaths](DirPaths) instance or a regular Array) of Strings.
-| `filter` | `s=>path.extname(s)==='.js'` | See below
+## `dir`
+An [iterable](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterable_protocol) of directories to scan.
 
 ## `filter`
 
-A String constant or a function to be called for each subdirectory with three arguments:
+| `typeof filter` | Result
+| ------------- | ------------- 
+| `undefined` | All files
+| `string` | Files which local name (with extension) equals to `filter`
+| `function` | Files for which `filter (localName, directoryPath, fullPath)` returns a [truthy](https://developer.mozilla.org/en-US/docs/Glossary/Truthy) value
+
+In the latter case, the `filter` function is called with the following arguments:
 
 | Name | Type | Description
 | ------------- | ------------- |-- |
@@ -26,5 +29,3 @@ A String constant or a function to be called for each subdirectory with three ar
 | `filePath` | `String` | `directoryPath` + [`path.sep`](https://nodejs.org/dist/latest/docs/api/path.html#pathsep) + `fileName`
 
 The result returned by the `filter` is converted [to Boolean](https://262.ecma-international.org/5.1/#sec-9.2). When it's `true`, the `filePath` value is yielded.
-
-String `filter` value acts like a function performing strict comparison of `fileName` with the provided constant.
