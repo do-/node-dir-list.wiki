@@ -14,10 +14,6 @@ const myDir = new DirList ({
 for (const path of myDir.paths) console.log ({path})
 ```
 
-# Propreties
-## `paths`
-The value of this property is always an [iterable](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterable_protocol) listing requested directories.
-
 # Options
 | Name | Default value| Description
 | ------------- | ------------- |-- |
@@ -43,5 +39,18 @@ The result returned by the `filter` is converted [to Boolean](https://262.ecma-i
 ## `live`
 
 The boolean valued `live` option, `true` by default, means:
-* `true`: each time `paths` is accessed, a new [DirPaths](DirPaths) will be created with the same options;
-* `false`: on the first access to `paths`, a [DirPaths](DirPaths) instance will be created, scanned and materialized as an Array.
+* `true`: the directory tree will be scanned each time `.paths` is read;
+* `false`: the directory tree may be scanned only once, then the cached copy will be used;
+
+# Propreties
+## `paths`
+The value of this property is an [iterable](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterable_protocol) listing requested directories.
+
+# Methods
+## `files (filter)`
+This method returns an [iterable](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterable_protocol) over the list of all files in `.paths` satisfying the `filter` condition:
+| `typeof filter` | Result
+| ------------- | ------------- 
+| `undefined` | All files
+| `string` | Files which local name (with extension) equals to `filter`
+| `function` | Files for which `filter (localName, directoryPath, fullPath)` returns a [truthy](https://developer.mozilla.org/en-US/docs/Glossary/Truthy) value
