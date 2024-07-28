@@ -30,4 +30,4 @@ In the latter case, the `filter` function is called with the following arguments
 | `directoryPath` | `String` | The path to containing directory; one of `dir` values
 | `filePath` | `String` | `directoryPath` + [`path.sep`](https://nodejs.org/dist/latest/docs/api/path.html#pathsep) + `fileName`
 
-The result returned by the `filter` is converted [to Boolean](https://262.ecma-international.org/5.1/#sec-9.2). When it's `true`, the `filePath` value is yielded.
+If the result is [truthy](https://developer.mozilla.org/en-US/docs/Glossary/Truthy), the `filePath` value is yielded.
