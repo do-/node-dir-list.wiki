@@ -12,6 +12,10 @@ const myDir = new DirList ({
 })
 
 for (const path of myDir.paths) console.log ({path})
+
+for (const path of myDir.files ()) console.log ({path})
+for (const path of myDir.files ('index.js')) console.log ({path})
+for (const path of myDir.files (_ => /js$/.test (_))) console.log ({path})
 ```
 
 # Options
